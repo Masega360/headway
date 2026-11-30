@@ -49,7 +49,7 @@ export function Login() {
           <input
             id="email"
             className={`input${error && !email ? ' input--error' : ''}`}
-            placeholder="tomas@headway.app"
+            placeholder="martin@headway.app"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             autoComplete="email"

@@ -46,7 +46,7 @@ También podés marcar un requisito sin vincular código. Al final del panel ele
 ## Guion para la demo en vivo
 
 1. **¿En qué trabajo hoy?** Mi trabajo → 2 tickets libres; abrir TP6-40 (choca con Juan y Sofi en `Header.tsx`) → "Tomar otro ticket libre" → Empezar.
-2. **¿Cómo vamos?** Sprint → 27%, "En riesgo", proyección de ~17 pts sin cerrar → tocar "Tomás" para desplegar → aviso de TP6-38 bloqueado → "Reasignar a Sofi".
+2. **¿Cómo vamos?** Sprint → 27%, "En riesgo", proyección de ~17 pts sin cerrar → tocar "Martin" para desplegar → aviso de TP6-38 bloqueado → "Reasignar a Sofi".
 3. **¿Ya revisaron lo de ayer?** Pull Requests → Tus PRs: #57, Ana pidió cambios (2 de 4 cumplen) → abrir y ver qué líneas no cumplen.
 4. **Revisar #56** por requisito → marcar 2 fragmentos → Pedir cambios → enviar.
 

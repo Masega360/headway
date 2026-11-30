@@ -17,10 +17,10 @@ const now = Date.now();
 /** ISO timestamp `min` minutes ago, so relative times ("hace 2 h") stay true whenever you run it. */
 export const ago = (min: number) => new Date(now - min * 60_000).toISOString();
 
-export const ME = 'tomas' as const;
+export const ME = 'martin' as const;
 
 export const people: Person[] = [
-  { id: 'tomas', name: 'Tomás', role: 'Developer' },
+  { id: 'martin', name: 'Martin', role: 'Developer' },
   { id: 'ana', name: 'Ana', role: 'Developer' },
   { id: 'juan', name: 'Juan', role: 'Developer' },
   { id: 'sofi', name: 'Sofi', role: 'Developer' },
@@ -72,13 +72,13 @@ const req = (ticket: string, texts: string[]) =>
   texts.map((text, i) => ({ id: `${ticket}-r${i + 1}`, text }));
 
 export const tickets: Ticket[] = [
-  // --- Tomás
+  // --- Martin
   {
     id: 'TP6-45',
     title: 'Tests de búsqueda',
     description:
       'Cubrir con tests la búsqueda por título y el filtro por género antes de la demo. Usar Testing Library y mockear la API de películas.',
-    assigneeId: 'tomas',
+    assigneeId: 'martin',
     status: 'por_hacer',
     availability: 'libre',
     priority: 'alta',
@@ -99,7 +99,7 @@ export const tickets: Ticket[] = [
     title: 'Ordenar por puntuación',
     description:
       'Agregar un selector para ordenar los resultados por puntuación (mayor a menor) o por año de estreno.',
-    assigneeId: 'tomas',
+    assigneeId: 'martin',
     status: 'por_hacer',
     availability: 'libre',
     priority: 'media',
@@ -120,7 +120,7 @@ export const tickets: Ticket[] = [
     title: 'Login con Google',
     description:
       'Permitir iniciar sesión con Google usando OAuth. Se apoya en la base del login (TP6-35) que todavía está en review.',
-    assigneeId: 'tomas',
+    assigneeId: 'martin',
     status: 'por_hacer',
     availability: 'bloqueado',
     priority: 'alta',
@@ -141,7 +141,7 @@ export const tickets: Ticket[] = [
     title: 'Refactor del header',
     description:
       'Separar el header en subcomponentes (Logo, Links, SearchBar) y mover los estilos a CSS modules. No cambia el comportamiento visible.',
-    assigneeId: 'tomas',
+    assigneeId: 'martin',
     status: 'por_hacer',
     availability: 'choca',
     priority: 'media',
@@ -162,7 +162,7 @@ export const tickets: Ticket[] = [
     title: 'Filtro por género',
     description:
       'En la página de búsqueda, permitir filtrar las películas por uno o más géneros. La búsqueda tiene que poder compartirse por link.',
-    assigneeId: 'tomas',
+    assigneeId: 'martin',
     status: 'en_review',
     priority: 'alta',
     estimate: 3,
@@ -184,7 +184,7 @@ export const tickets: Ticket[] = [
     id: 'TP6-39',
     title: 'Búsqueda por título',
     description: 'Buscar películas por título mientras el usuario escribe.',
-    assigneeId: 'tomas',
+    assigneeId: 'martin',
     status: 'listo',
     priority: 'alta',
     estimate: 2,
@@ -619,7 +619,7 @@ const appFile58 = diff('src/App.tsx', 'modified', `
  }
 `);
 
-// --- PR #57 Filtro por género (Tomás)
+// --- PR #57 Filtro por género (Martin)
 const genreFile57 = diff('src/features/search/GenreFilter.tsx', 'added', `
 @@ -0,0 +1,1 @@
 +import { GENRES } from '../../api/movies';
@@ -795,7 +795,7 @@ const sessionFile54 = diff('src/features/auth/session.ts', 'added', `
 +}
 `);
 
-// --- PR #53 Búsqueda por título (Tomás, ya mergeada)
+// --- PR #53 Búsqueda por título (Martin, ya mergeada)
 const searchBar53 = diff('src/components/SearchBar.tsx', 'modified', `
 @@ -1,9 +1,1 @@
 -export function SearchBar() {
@@ -832,7 +832,7 @@ export const pullRequests: PullRequest[] = [
     base: 'main',
     openedAt: ago(60 * 5 + 10),
     waitingSince: ago(60 * 5),
-    reviewerIds: ['tomas'],
+    reviewerIds: ['martin'],
     status: 'esperando_review',
     clashesWith: [58],
     clashFiles: ['src/components/Header.tsx'],
@@ -858,7 +858,7 @@ export const pullRequests: PullRequest[] = [
     base: 'main',
     openedAt: ago(60 * 3 + 5),
     waitingSince: ago(60 * 3),
-    reviewerIds: ['tomas'],
+    reviewerIds: ['martin'],
     status: 'esperando_review',
     clashesWith: [56],
     clashFiles: ['src/components/Header.tsx'],
@@ -902,7 +902,7 @@ export const pullRequests: PullRequest[] = [
   {
     id: 57,
     title: 'Filtro por género',
-    authorId: 'tomas',
+    authorId: 'martin',
     ticketId: 'TP6-42',
     branch: 'tp6-42-filtro-genero',
     base: 'main',
@@ -947,7 +947,7 @@ export const pullRequests: PullRequest[] = [
   {
     id: 53,
     title: 'Búsqueda por título',
-    authorId: 'tomas',
+    authorId: 'martin',
     ticketId: 'TP6-39',
     branch: 'tp6-39-busqueda-titulo',
     base: 'main',
@@ -1004,9 +1004,9 @@ export const activity: ActivityItem[] = [
   { at: ago(185), kind: 'clash', text: 'Sofi abrió PR #58 · choca con #56 en Header.tsx' },
   { at: ago(250), kind: 'branch', text: 'Ana empezó TP6-47 Favoritos' },
   { at: ago(310), kind: 'pr', text: 'Juan abrió PR #56 Header responsive' },
-  { at: ago(60 * 18), kind: 'pr', text: 'Tomás abrió PR #57 Filtro por género' },
+  { at: ago(60 * 18), kind: 'pr', text: 'Martin abrió PR #57 Filtro por género' },
   { at: ago(60 * 20), kind: 'review', text: 'PR #54 de Ana quedó esperando review de Juan' },
-  { at: ago(60 * 22), kind: 'merge', text: 'PR #53 de Tomás se mergeó a main' },
+  { at: ago(60 * 22), kind: 'merge', text: 'PR #53 de Martin se mergeó a main' },
 ];
 
 export const branches: Branch[] = [
@@ -1046,7 +1046,7 @@ export const branches: Branch[] = [
   },
   {
     name: 'tp6-42-filtro-genero',
-    personId: 'tomas',
+    personId: 'martin',
     ticketId: 'TP6-42',
     prId: 57,
     note: 'PR #57 · cambios pedidos',

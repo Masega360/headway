@@ -1,6 +1,6 @@
 // Shared between the mock backend (server/) and the frontend (src/).
 
-export type PersonId = 'tomas' | 'ana' | 'juan' | 'sofi';
+export type PersonId = 'martin' | 'ana' | 'juan' | 'sofi';
 
 export interface Person {
   id: PersonId;
