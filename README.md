@@ -60,7 +60,7 @@ Slides 12–14 del tramo "Presentación - Final" del Figma, en `presentacion/`:
 | 13 · Insights y cambios post pruebas de usuario | [`presentacion/slides/13-insights-y-cambios.png`](presentacion/slides/13-insights-y-cambios.png) |
 | 14 · Antes y después de cada cambio | [`presentacion/slides/14-antes-y-despues.png`](presentacion/slides/14-antes-y-despues.png) |
 
-Los PNG están exportados a 3840×2160 (2x de 1920×1080) para pegarlos en el Figma. La fuente es `presentacion/slides.html`: se abre en el navegador y usa las capturas de `presentacion/capturas/` (`antes/` son recortes del Figma, `after-*.png` son pantallas de la app y `thumbs/` son las miniaturas del antes y después).
+En el Figma están armadas como frames editables (12 · Demo en vivo, 13 · Insights y cambios, 14 · Antes y después) a continuación de la 11; estos PNG (3840×2160) son la referencia. La fuente es `presentacion/slides.html`: se abre en el navegador y usa las capturas de `presentacion/capturas/` (`antes/` son recortes del Figma, `after-*.png` son pantallas de la app y `thumbs/` son las miniaturas del antes y después).
 
 ![Demo en vivo](presentacion/slides/12-demo-en-vivo.png)
 ![Insights y cambios](presentacion/slides/13-insights-y-cambios.png)
