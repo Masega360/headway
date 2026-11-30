@@ -50,9 +50,26 @@ También podés marcar un requisito sin vincular código. Al final del panel ele
 3. **¿Ya revisaron lo de ayer?** Pull Requests → Tus PRs: #57, Ana pidió cambios (2 de 4 cumplen) → abrir y ver qué líneas no cumplen.
 4. **Revisar #56** por requisito → marcar 2 fragmentos → Pedir cambios → enviar.
 
+## Presentación final
+
+Slides 12–14 del tramo "Presentación - Final" del Figma, en `presentacion/`:
+
+| Slide | Archivo |
+| --- | --- |
+| 12 · Demo en vivo | [`presentacion/slides/12-demo-en-vivo.png`](presentacion/slides/12-demo-en-vivo.png) |
+| 13 · Insights y cambios post pruebas de usuario | [`presentacion/slides/13-insights-y-cambios.png`](presentacion/slides/13-insights-y-cambios.png) |
+| 14 · Antes y después de cada cambio | [`presentacion/slides/14-antes-y-despues.png`](presentacion/slides/14-antes-y-despues.png) |
+
+Los PNG están exportados a 3840×2160 (2x de 1920×1080) para pegarlos en el Figma. La fuente es `presentacion/slides.html`: se abre en el navegador y usa las capturas de `presentacion/capturas/` (`antes/` son recortes del Figma, `after-*.png` son pantallas de la app y `thumbs/` son las miniaturas del antes y después).
+
+![Demo en vivo](presentacion/slides/12-demo-en-vivo.png)
+![Insights y cambios](presentacion/slides/13-insights-y-cambios.png)
+![Antes y después](presentacion/slides/14-antes-y-despues.png)
+
 ## Estructura
 
 ```
+presentacion/    slides 12–14 de la presentación final (PNG + HTML fuente + capturas)
 server/data.ts   datos mock (equipo, tickets de Linear, PRs con diffs, ramas)
 server/app.ts    API Express (montada dentro de Vite en dev)
 server/index.ts  server de producción

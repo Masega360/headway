@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Headway · slides 12–14</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  /* Matches the "Presentacion - Final" page: 1920×1080, #080C1C / cream, Outfit titles, mono eyebrow + footer. */
+  :root {
+    --ink: #080c1c; --cream: #f4f4ef; --primary: #6b7cff; --lav: #9aa5ff;
+    --card: #11162b; --card-border: #262d4d; --muted: #a3a9bd; --gray: #5a6070;
+    --red: #f2545b; --green: #4ade60; --yellow: #ffe38a;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #333; font-family: 'Inter', sans-serif; display: flex; flex-direction: column; gap: 40px; padding: 40px; align-items: center; }
+  .slide { width: 1920px; height: 1080px; position: relative; overflow: hidden; padding: 128px 128px 0; flex: none; }
+  .dark { background: var(--ink); color: #fff; }
+  .cream { background: var(--cream); color: var(--ink); }
+  .eyebrow { font: 600 22px/1 'JetBrains Mono', monospace; letter-spacing: .2em; text-transform: uppercase; color: var(--lav); }
+  .cream .eyebrow { color: #3f4fd6; }
+  h1 { font: 700 66px/1.08 'Outfit', sans-serif; letter-spacing: -.015em; margin-top: 22px; }
+  .sub { font-size: 24px; line-height: 1.4; color: var(--muted); margin-top: 16px; }
+  .cream .sub { color: var(--gray); }
+  .footer { position: absolute; left: 128px; right: 128px; bottom: 70px; display: flex; justify-content: space-between; font: 400 20px 'JetBrains Mono', monospace; color: #8a90a6; }
+  .cream .footer { color: var(--gray); }
+  .hl { color: var(--primary); }
+  .pill { display: inline-flex; align-items: center; height: 32px; padding: 0 14px; border-radius: 999px; background: var(--primary); color: #fff; font: 600 16px 'Inter'; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* ---- 12 · demo ---- */
+  .demo { display: grid; grid-template-columns: 640px 1fr; gap: 56px; margin-top: 52px; }
+  .steps { display: flex; flex-direction: column; gap: 16px; }
+  .step { display: grid; grid-template-columns: 56px 1fr; gap: 4px 18px; padding: 22px 24px; border-radius: 18px; background: var(--card); border: 1px solid var(--card-border); }
+  .step__n { grid-row: span 3; font: 700 52px/1 'Outfit'; color: var(--primary); }
+  .step__q { font: 700 26px/1.2 'Outfit'; display: flex; align-items: center; gap: 12px; }
+  .step__d { font-size: 18px; line-height: 1.4; color: var(--muted); }
+  .step .pill { height: 26px; font-size: 13px; padding: 0 11px; }
+  .step--new { border-color: var(--primary); background: linear-gradient(135deg, rgba(107,124,255,.18), var(--card) 60%); }
+  .browser { border-radius: 16px; overflow: hidden; background: #e4e4e0; box-shadow: 0 30px 80px rgba(0,0,0,.5); align-self: start; }
+  .browser__bar { height: 46px; display: flex; align-items: center; gap: 10px; padding: 0 16px; }
+  .browser__dots { display: flex; gap: 7px; }
+  .browser__dots i { width: 12px; height: 12px; border-radius: 50%; background: #c9c9c4; display: block; }
+  .browser__url { flex: 1; height: 28px; border-radius: 999px; background: #fff; border: 1px solid #c9c9c4; font: 500 15px 'Inter'; color: #3a3f4f; display: flex; align-items: center; padding: 0 14px; }
+  .browser img { display: block; width: 100%; }
+  .demo-note { margin-top: 18px; font: 400 17px 'JetBrains Mono', monospace; color: #8a90a6; }
+
+  /* ---- 13 · insights ---- */
+  .ins-head { display: grid; grid-template-columns: 800px 56px 1fr; margin-top: 40px; margin-bottom: 12px; font: 600 15px 'JetBrains Mono'; letter-spacing: .16em; color: var(--gray); }
+  .ins { display: flex; flex-direction: column; gap: 12px; }
+  .ins-row { display: grid; grid-template-columns: 800px 56px 1fr; align-items: stretch; }
+  .ins-left { background: var(--ink); color: #fff; border-radius: 16px; padding: 16px 22px; display: grid; grid-template-columns: 1fr auto; gap: 3px 16px; }
+  .ins-left b { font: 700 24px/1.2 'Outfit'; }
+  .ins-left span { grid-column: 1; font-size: 17px; line-height: 1.35; color: var(--muted); }
+  .count { grid-column: 2; grid-row: 1 / span 2; align-self: center; text-align: center; font: 700 30px/1 'Outfit'; color: var(--primary); }
+  .count small { display: block; font: 500 13px 'JetBrains Mono'; color: var(--muted); margin-top: 4px; letter-spacing: .04em; }
+  .arrow { display: grid; place-items: center; font: 700 34px 'Outfit'; color: var(--primary); }
+  .ins-right { background: #fff; border: 1.5px solid #dcdcd6; border-radius: 16px; padding: 16px 22px; font-size: 20px; line-height: 1.38; display: flex; align-items: center; }
+  .ins-right b { font-weight: 700; }
+
+  /* ---- 14 · antes / después ---- */
+  .ba-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+  .ba-legend { display: flex; gap: 24px; font: 500 17px 'Inter'; color: var(--muted); padding-bottom: 10px; }
+  .ba-legend i { display: inline-block; width: 30px; height: 18px; border-radius: 4px; vertical-align: -3px; margin-right: 8px; }
+  .ba-legend .r { border: 3px dashed var(--red); }
+  .ba-legend .b { border: 3px solid var(--primary); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px 28px; margin-top: 40px; }
+  .feat { background: var(--card); border: 1px solid var(--card-border); border-radius: 18px; padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 12px; }
+  .feat__top { display: flex; align-items: center; gap: 12px; }
+  .feat__n { font: 600 16px 'JetBrains Mono'; color: var(--lav); }
+  .feat__t { font: 700 24px/1.15 'Outfit'; }
+  .feat__area { font: 500 14px 'JetBrains Mono'; color: var(--muted); margin-left: auto; white-space: nowrap; }
+  .feat__new { margin-left: auto; height: 24px; font-size: 12px; padding: 0 10px; }
+  .pair { display: grid; grid-template-columns: 1fr 24px 1fr; align-items: center; }
+  .pair figure { margin: 0; display: flex; flex-direction: column; gap: 6px; }
+  .pair figcaption { font: 600 12px 'JetBrains Mono'; letter-spacing: .14em; color: #8a90a6; }
+  .pair figure.after figcaption { color: var(--lav); }
+  .pair img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; border: 1px solid #2f375c; display: block; }
+  .pair .to { text-align: center; color: var(--primary); font: 700 22px 'Outfit'; padding-top: 18px; }
+  .feat p { font-size: 17px; line-height: 1.38; color: #c9cedd; }
+</style>
+</head>
+<body>
+
+<!-- ============================== 12 · DEMO EN VIVO ============================== -->
+<section class="slide dark" id="s12">
+  <div class="eyebrow">Demo en vivo · prototipo funcional</div>
+  <h1>Un día de Tomás con <span class="hl">Headway</span></h1>
+  <div class="demo">
+    <div>
+      <div class="steps">
+        <div class="step">
+          <div class="step__n">1</div>
+          <div class="step__q">¿En qué trabajo hoy? <span class="pill">Mi trabajo</span></div>
+          <div class="step__d">Ve qué tickets están libres, cuál choca con otra rama y abre el detalle traído de Linear.</div>
+        </div>
+        <div class="step">
+          <div class="step__n">2</div>
+          <div class="step__q">¿Cómo vamos como equipo? <span class="pill">Sprint</span></div>
+          <div class="step__d">Avance contra el tiempo, burndown con proyección y quién está bloqueado.</div>
+        </div>
+        <div class="step">
+          <div class="step__n">3</div>
+          <div class="step__q">¿Ya revisaron lo de ayer? <span class="pill">Pull Requests</span></div>
+          <div class="step__d">Sus PRs arriba: Ana pidió cambios en 2 de los 4 requisitos del ticket.</div>
+        </div>
+        <div class="step step--new">
+          <div class="step__n">4</div>
+          <div class="step__q">Revisar una PR por requisito <span class="pill">Nuevo</span></div>
+          <div class="step__d">Marca qué líneas del diff cumplen, necesitan cambios o no cumplen cada criterio.</div>
+        </div>
+      </div>
+      <div class="demo-note">React + API mock · datos de ejemplo de cinematch</div>
+    </div>
+    <div class="browser">
+      <div class="browser__bar">
+        <div class="browser__dots"><i></i><i></i><i></i></div>
+        <div class="browser__url">headway.app/mi-trabajo</div>
+      </div>
+      <img src="capturas/after-mi-trabajo.png" alt="Pantalla Mi trabajo de Headway" />
+    </div>
+  </div>
+  <div class="footer"><span>DDI · Final</span><span>12</span></div>
+</section>
+
+<!-- ============================== 13 · INSIGHTS ============================== -->
+<section class="slide cream" id="s13">
+  <div class="eyebrow">Pruebas de usuario · 4 devs · 3 escenarios</div>
+  <h1>Navegar no fue el problema; saber qué mirar, sí</h1>
+  <p class="sub">Los 4 se movieron bien entre pantallas y la vieron útil; los tropiezos fueron al leer cada una. Esto es lo que cambiamos.</p>
+  <div class="ins-head"><span>LO QUE VIMOS</span><span></span><span>QUÉ CAMBIAMOS</span></div>
+  <div class="ins">
+    <div class="ins-row">
+      <div class="ins-left"><b>Al entrar esperaban ver lo suyo</b><span>Buscaron sus PRs primero; ver PRs ajenas confundió.</span><div class="count">3<small>de 4</small></div></div>
+      <div class="arrow">→</div>
+      <div class="ins-right"><span><b>Pull Requests</b> abre en “Para revisar”, con <b>Tus PRs arriba</b> y la pestaña “Mis PRs”.</span></div>
+    </div>
+    <div class="ins-row">
+      <div class="ins-left"><b>Lo tocable no parecía tocable</b><span>Filtros y tickets del Sprint pasaron como texto.</span><div class="count">2<small>de 4</small></div></div>
+      <div class="arrow">→</div>
+      <div class="ins-right"><span>Filtros con <b>casilla y contador</b>; tickets del tablero con relieve y hover.</span></div>
+    </div>
+    <div class="ins-row">
+      <div class="ins-left"><b>El sprint no se leía de un vistazo</b><span>Veían cantidades, no si iban bien; con muchos tickets se perdían.</span><div class="count">2<small>de 4</small></div></div>
+      <div class="arrow">→</div>
+      <div class="ins-right"><span><b>“¿Cómo va el sprint?”</b>: avance vs. tiempo, burndown y proyección. Tocar un nombre despliega sus tickets.</span></div>
+    </div>
+    <div class="ins-row">
+      <div class="ins-left"><b>Querían llegar a su ticket</b><span>Solo “Ver choque” abría el detalle; costó encontrar Mi trabajo.</span><div class="count">2<small>de 4</small></div></div>
+      <div class="arrow">→</div>
+      <div class="ins-right"><span><b>Mi trabajo</b> es el inicio y <b>cada fila abre el ticket</b> con descripción y criterios de Linear.</span></div>
+    </div>
+    <div class="ins-row">
+      <div class="ins-left"><b>Choques y ramas necesitaban explicación</b><span>Dudas con la vista de choques y trabadas en el árbol en vivo.</span><div class="count">2<small>de 4</small></div></div>
+      <div class="arrow">→</div>
+      <div class="ins-right"><span><b>Leyenda</b> en el árbol, panel de detalle por rama y “¿Qué es un choque?” donde aparece.</span></div>
+    </div>
+    <div class="ins-row">
+      <div class="ins-left"><b>La vista de PR se quedaba corta</b><span>Pidieron una vista propia de la PR, con más información.</span><div class="count">1<small>de 4</small></div></div>
+      <div class="arrow">→</div>
+      <div class="ins-right"><span><b>Nueva vista de PR</b>: el diff junto a los requisitos de Linear, marcando qué código cumple cada uno.</span></div>
+    </div>
+  </div>
+  <div class="footer"><span>DDI · Final</span><span>13</span></div>
+</section>
+
+<!-- ============================== 14 · ANTES / DESPUÉS ============================== -->
+<section class="slide dark" id="s14">
+  <div class="ba-head">
+    <div>
+      <div class="eyebrow">Antes y después · cambios por feedback</div>
+      <h1>Seis cambios que salieron de las pruebas</h1>
+    </div>
+    <div class="ba-legend"><span><i class="r"></i>lo que faltaba</span><span><i class="b"></i>lo nuevo</span></div>
+  </div>
+  <div class="grid">
+    <article class="feat">
+      <div class="feat__top"><span class="feat__n">01</span><span class="feat__t">Cada ticket se abre</span><span class="feat__area">Mi trabajo</span></div>
+      <div class="pair">
+        <figure><figcaption>ANTES</figcaption><img src="capturas/thumbs/1-antes.png" alt="" /></figure>
+        <div class="to">→</div>
+        <figure class="after"><figcaption>DESPUÉS</figcaption><img src="capturas/thumbs/1-despues.png" alt="" /></figure>
+      </div>
+      <p>Solo “Ver choque” llevaba al detalle. Ahora toda la fila abre el ticket y tus PRs quedan a mano.</p>
+    </article>
+    <article class="feat">
+      <div class="feat__top"><span class="feat__n">02</span><span class="feat__t">Lo tuyo primero</span><span class="feat__area">Pull Requests</span></div>
+      <div class="pair">
+        <figure><figcaption>ANTES</figcaption><img src="capturas/thumbs/2-antes.png" alt="" /></figure>
+        <div class="to">→</div>
+        <figure class="after"><figcaption>DESPUÉS</figcaption><img src="capturas/thumbs/2-despues.png" alt="" /></figure>
+      </div>
+      <p>“Tus PRs” arriba con el resultado de su review, pestaña “Mis PRs” y, al entrar, solo lo que te toca.</p>
+    </article>
+    <article class="feat">
+      <div class="feat__top"><span class="feat__n">03</span><span class="feat__t">Se ve qué se puede tocar</span><span class="feat__area">Sprint</span></div>
+      <div class="pair">
+        <figure><figcaption>ANTES</figcaption><img src="capturas/thumbs/3-antes.png" alt="" /></figure>
+        <div class="to">→</div>
+        <figure class="after"><figcaption>DESPUÉS</figcaption><img src="capturas/thumbs/3-despues.png" alt="" /></figure>
+      </div>
+      <p>Tickets con relieve y hover; tocar un nombre despliega todos sus tickets con título y puntos.</p>
+    </article>
+    <article class="feat">
+      <div class="feat__top"><span class="feat__n">04</span><span class="feat__t">¿Cómo vamos?</span><span class="feat__area">Sprint</span></div>
+      <div class="pair">
+        <figure><figcaption>ANTES</figcaption><img src="capturas/thumbs/4-antes.png" alt="" /></figure>
+        <div class="to">→</div>
+        <figure class="after"><figcaption>DESPUÉS</figcaption><img src="capturas/thumbs/4-despues.png" alt="" /></figure>
+      </div>
+      <p>De contar tickets a ver avance vs. tiempo, burndown con proyección y un veredicto: “En riesgo”.</p>
+    </article>
+    <article class="feat">
+      <div class="feat__top"><span class="feat__n">05</span><span class="feat__t">Revisar por requisito</span><span class="pill feat__new">Nuevo</span></div>
+      <div class="pair">
+        <figure><figcaption>ANTES</figcaption><img src="capturas/thumbs/5-antes.png" alt="" /></figure>
+        <div class="to">→</div>
+        <figure class="after"><figcaption>DESPUÉS</figcaption><img src="capturas/thumbs/5-despues.png" alt="" /></figure>
+      </div>
+      <p>“Revisar” mandaba a GitHub. Ahora el diff se marca contra cada criterio del ticket de Linear.</p>
+    </article>
+    <article class="feat">
+      <div class="feat__top"><span class="feat__n">06</span><span class="feat__t">Cómo leer el árbol</span><span class="feat__area">Árbol en vivo</span></div>
+      <div class="pair">
+        <figure><figcaption>ANTES</figcaption><img src="capturas/thumbs/6-antes.png" alt="" /></figure>
+        <div class="to">→</div>
+        <figure class="after"><figcaption>DESPUÉS</figcaption><img src="capturas/thumbs/6-despues.png" alt="" /></figure>
+      </div>
+      <p>Leyenda de líneas y puntos, filtros “Solo con choques” / “Mis ramas” y panel con ticket, PR y archivos.</p>
+    </article>
+  </div>
+  <div class="footer"><span>DDI · Final</span><span>14</span></div>
+</section>
+
+</body>
+</html>
